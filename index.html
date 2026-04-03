@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arena Vibe</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <h1 class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">ARENA VIBE</h1>
+    <div class="nav-links">
+      <span onclick="scrollToSection('salles')">Nos salles</span>
+      <span onclick="scrollToSection('tarifs')">Tarifs</span>
+      <span onclick="scrollToSection('services')">Services</span>
+      <span onclick="scrollToSection('contact')">Contact</span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">ARENA VIBE</h1>
+      <p class="hero-sub">Vous cherchez votre prochaine scène ?</p>
+      <p class="hero-desc">Salles de concert & arenas premium à Lille</p>
+      <button class="btn-primary" onclick="scrollToSection('salles')">Découvrir nos espaces →</button>
+    </div>
+  </section>
+
+  <!-- SALLES -->
+  <section id="salles" class="section-salles">
+    <div class="salles-grid">
+
+      <div class="salle-card" onclick="openModal('arena-nova')">
+        <div class="salle-img-wrap">
+          <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=800" alt="Arena Nova" class="salle-img" />
+          <div class="salle-img-overlay"></div>
+        </div>
+        <div class="salle-info">
+          <h3>Arena Nova</h3>
+          <p>1500 personnes</p>
+          <p>1200 m²</p>
+          <p class="salle-price">2500€ / jour</p>
+          <div class="salle-thumbs">
+            <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=200" alt="" />
+            <img src="https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=200" alt="" />
+          </div>
+        </div>
+      </div>
+
+      <div class="salle-card" onclick="openModal('le-cube')">
+        <div class="salle-img-wrap">
+          <img src="https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2?w=800" alt="Le Cube" class="salle-img" />
+          <div class="salle-img-overlay"></div>
+        </div>
+        <div class="salle-info">
+          <h3>Le Cube</h3>
+          <p>800 personnes</p>
+          <p>600 m²</p>
+          <p class="salle-price">1500€ / jour</p>
+          <div class="salle-thumbs">
+            <img src="https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2?w=200" alt="" />
+          </div>
+        </div>
+      </div>
+
+      <div class="salle-card" onclick="openModal('stage-factory')">
+        <div class="salle-img-wrap">
+          <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800" alt="Stage Factory" class="salle-img" />
+          <div class="salle-img-overlay"></div>
+        </div>
+        <div class="salle-info">
+          <h3>Stage Factory</h3>
+          <p>3000 personnes</p>
+          <p>2000 m²</p>
+          <p class="salle-price">4000€ / jour</p>
+          <div class="salle-thumbs">
+            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=200" alt="" />
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TARIFS -->
+  <section id="tarifs" class="section-dark section-padded text-center">
+    <h2 class="section-title">Tarifs</h2>
+    <div class="cards-grid">
+      <div class="card">
+        <h3>Arena Nova</h3>
+        <p class="price-big">2500€ / jour</p>
+        <p class="card-sub">Inclus : son, lumière, sécurité</p>
+      </div>
+      <div class="card">
+        <h3>Le Cube</h3>
+        <p class="price-big">1500€ / jour</p>
+        <p class="card-sub">Inclus : son, lumière, sécurité</p>
+      </div>
+      <div class="card">
+        <h3>Stage Factory</h3>
+        <p class="price-big">4000€ / jour</p>
+        <p class="card-sub">Inclus : son, lumière, sécurité</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section-padded text-center">
+    <h2 class="section-title">Nos services</h2>
+    <div class="cards-grid">
+      <div class="card card-dark">
+        <h3>Son & Lumière</h3>
+        <p class="card-sub">Service premium pour événements professionnels.</p>
+      </div>
+      <div class="card card-dark">
+        <h3>Streaming esport</h3>
+        <p class="card-sub">Service premium pour événements professionnels.</p>
+      </div>
+      <div class="card card-dark">
+        <h3>Sécurité</h3>
+        <p class="card-sub">Service premium pour événements professionnels.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section-dark section-padded text-center">
+    <h2 class="section-title">Contact</h2>
+    <p class="contact-line">henri.rousseau@ieseg.fr</p>
+    <p class="contact-line">03 20 00 00 00</p>
+    <button class="btn-primary btn-sm" style="margin-top:1.5rem;">Nous contacter</button>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    © 2026 Arena Vibe
+  </footer>
+
+  <!-- MODALS -->
+  <div id="modal-arena-nova" class="modal-overlay" onclick="closeModalOutside(event, 'arena-nova')">
+    <div class="modal-box">
+      <h2>Réserver : Arena Nova</h2>
+      <div class="modal-thumbs">
+        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=300" alt="" />
+        <img src="https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=300" alt="" />
+      </div>
+      <p class="modal-info">1500 personnes • 1200 m²</p>
+      <p class="modal-price">2500€ / jour</p>
+      <input type="text" placeholder="Nom" class="modal-input" />
+      <input type="email" placeholder="Email" class="modal-input" />
+      <input type="text" placeholder="Date" class="modal-input" />
+      <div class="modal-btns">
+        <button class="btn-primary" onclick="alert('Demande envoyée !')">Envoyer</button>
+        <button class="btn-outline" onclick="closeModal('arena-nova')">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-le-cube" class="modal-overlay" onclick="closeModalOutside(event, 'le-cube')">
+    <div class="modal-box">
+      <h2>Réserver : Le Cube</h2>
+      <div class="modal-thumbs">
+        <img src="https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2?w=300" alt="" />
+      </div>
+      <p class="modal-info">800 personnes • 600 m²</p>
+      <p class="modal-price">1500€ / jour</p>
+      <input type="text" placeholder="Nom" class="modal-input" />
+      <input type="email" placeholder="Email" class="modal-input" />
+      <input type="text" placeholder="Date" class="modal-input" />
+      <div class="modal-btns">
+        <button class="btn-primary" onclick="alert('Demande envoyée !')">Envoyer</button>
+        <button class="btn-outline" onclick="closeModal('le-cube')">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-stage-factory" class="modal-overlay" onclick="closeModalOutside(event, 'stage-factory')">
+    <div class="modal-box">
+      <h2>Réserver : Stage Factory</h2>
+      <div class="modal-thumbs">
+        <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=300" alt="" />
+      </div>
+      <p class="modal-info">3000 personnes • 2000 m²</p>
+      <p class="modal-price">4000€ / jour</p>
+      <input type="text" placeholder="Nom" class="modal-input" />
+      <input type="email" placeholder="Email" class="modal-input" />
+      <input type="text" placeholder="Date" class="modal-input" />
+      <div class="modal-btns">
+        <button class="btn-primary" onclick="alert('Demande envoyée !')">Envoyer</button>
+        <button class="btn-outline" onclick="closeModal('stage-factory')">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+    function openModal(id) {
+      document.getElementById('modal-' + id).classList.add('active');
+    }
+    function closeModal(id) {
+      document.getElementById('modal-' + id).classList.remove('active');
+    }
+    function closeModalOutside(e, id) {
+      if (e.target === e.currentTarget) closeModal(id);
+    }
+
+    // Scroll animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.salle-card, .card').forEach(el => {
+      el.classList.add('fade-in');
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>

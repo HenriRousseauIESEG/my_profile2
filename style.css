@@ -1,0 +1,481 @@
+/* =====================
+   ARENA VIBE — style.css
+   ===================== */
+
+:root {
+  --black: #000000;
+  --dark: #171717;
+  --dark2: #222222;
+  --white: #ffffff;
+  --gray: #a3a3a3;
+  --border: rgba(255,255,255,0.1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--black);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+/* =====================
+   NAVBAR
+   ===================== */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(0,0,0,0.80);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.2em;
+  color: var(--white);
+  cursor: pointer;
+  user-select: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links span {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.85);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.nav-links span:hover {
+  color: var(--white);
+}
+
+/* =====================
+   HERO
+   ===================== */
+.hero {
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  background-image: url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1600');
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.80);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  padding: 0 1rem;
+  animation: fadeUp 0.9s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3.5rem, 10vw, 7rem);
+  letter-spacing: 0.05em;
+  color: var(--white);
+  text-shadow: 0 4px 32px rgba(0,0,0,0.6);
+  margin-bottom: 1rem;
+}
+
+.hero-sub {
+  font-size: clamp(0.9rem, 2vw, 1.2rem);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+
+.hero-desc {
+  font-size: 0.95rem;
+  color: #e5e5e5;
+  margin-bottom: 2rem;
+}
+
+/* =====================
+   BUTTONS
+   ===================== */
+.btn-primary {
+  display: inline-block;
+  padding: 0.85rem 2.2rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--black);
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(255,255,255,0.15);
+  transition: background 0.2s, transform 0.2s;
+}
+
+.btn-primary:hover {
+  background: #e5e5e5;
+  transform: scale(1.04);
+}
+
+.btn-sm {
+  padding: 0.65rem 1.6rem;
+  font-size: 0.9rem;
+}
+
+.btn-outline {
+  display: inline-block;
+  padding: 0.85rem 2rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--white);
+  border: 1px solid var(--white);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-outline:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+/* =====================
+   SALLES GRID
+   ===================== */
+.section-salles {
+  padding: 3rem;
+}
+
+.salles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.salle-card {
+  border-radius: 1rem;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  transition: transform 0.3s ease;
+}
+
+.salle-card:hover {
+  transform: scale(1.04);
+}
+
+.salle-img-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.salle-img {
+  height: 240px;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.salle-card:hover .salle-img {
+  transform: scale(1.08);
+}
+
+.salle-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  transition: background 0.3s;
+}
+
+.salle-card:hover .salle-img-overlay {
+  background: rgba(0,0,0,0.35);
+}
+
+.salle-info {
+  padding: 1.2rem;
+  background: var(--dark);
+}
+
+.salle-info h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.05em;
+  color: var(--white);
+  margin-bottom: 0.3rem;
+}
+
+.salle-info p {
+  font-size: 0.85rem;
+  color: #e5e5e5;
+  line-height: 1.6;
+}
+
+.salle-price {
+  font-weight: 600 !important;
+  color: var(--white) !important;
+  margin-top: 0.5rem;
+}
+
+.salle-thumbs {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.salle-thumbs img {
+  height: 48px;
+  width: 64px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+/* =====================
+   SECTIONS COMMUNES
+   ===================== */
+.section-padded {
+  padding: 3.5rem 3rem;
+}
+
+.section-dark {
+  background: var(--dark);
+}
+
+.text-center {
+  text-align: center;
+}
+
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.5rem;
+  letter-spacing: 0.12em;
+  color: var(--white);
+  margin-bottom: 2.5rem;
+  text-transform: uppercase;
+}
+
+/* =====================
+   CARDS (Tarifs & Services)
+   ===================== */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--black);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 2rem 1.5rem;
+  transition: border-color 0.25s, transform 0.25s;
+}
+
+.card-dark {
+  background: var(--dark);
+}
+
+.card:hover {
+  border-color: rgba(255,255,255,0.3);
+  transform: translateY(-3px);
+}
+
+.card h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem;
+  letter-spacing: 0.06em;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+
+.price-big {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.4rem;
+}
+
+.card-sub {
+  font-size: 0.85rem;
+  color: var(--gray);
+}
+
+/* =====================
+   CONTACT
+   ===================== */
+.contact-line {
+  color: #e5e5e5;
+  font-size: 0.95rem;
+  line-height: 2;
+}
+
+/* =====================
+   FOOTER
+   ===================== */
+.footer {
+  background: var(--black);
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.85rem;
+  color: #a3a3a3;
+  border-top: 1px solid var(--border);
+}
+
+/* =====================
+   MODALS
+   ===================== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.90);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-box {
+  background: var(--dark);
+  padding: 2rem;
+  border-radius: 1.2rem;
+  width: 90%;
+  max-width: 480px;
+  border: 1px solid var(--border);
+  animation: fadeUp 0.3s ease both;
+}
+
+.modal-box h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  letter-spacing: 0.06em;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+
+.modal-thumbs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.modal-thumbs img {
+  height: 80px;
+  width: 112px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.modal-info {
+  color: #e5e5e5;
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+}
+
+.modal-price {
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+
+.modal-input {
+  width: 100%;
+  padding: 0.6rem 0.9rem;
+  margin-bottom: 0.6rem;
+  background: var(--black);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 6px;
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.modal-input::placeholder {
+  color: #666;
+}
+
+.modal-input:focus {
+  border-color: rgba(255,255,255,0.5);
+}
+
+.modal-btns {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+/* =====================
+   SCROLL ANIMATIONS
+   ===================== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =====================
+   RESPONSIVE
+   ===================== */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+
+  .section-salles,
+  .section-padded {
+    padding: 2rem 1.25rem;
+  }
+
+  .hero-title {
+    font-size: 3.5rem;
+  }
+}
